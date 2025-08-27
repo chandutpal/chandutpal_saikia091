@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚡ CodeClash 2025 — Pro Max</title>
+  <meta name="description" content="Code. Compete. Conquer. The ultimate coding battle of 2025." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { heading: ['Orbitron','ui-sans-serif','system-ui'], body: ['Poppins','ui-sans-serif','system-ui'] },
+          colors: {
+            neon: { primary: '#00eaff', accent: '#ff4ecd', lime: '#00ff99' },
+          },
+          boxShadow: {
+            glow: '0 0 0 2px rgba(0,234,255,.35), 0 0 30px rgba(255,78,205,.25)'
+          },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-6px)' } },
+            shimmer: {
+              '0%': { backgroundPosition: '-468px 0' },
+              '100%': { backgroundPosition: '468px 0' }
+            }
+          },
+          animation: {
+            float: 'float 6s ease-in-out infinite',
+            shimmer: 'shimmer 1.25s linear infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root{ --bg1:#0f2027; --bg2:#203a43; --bg3:#2c5364; --glass:rgba(255,255,255,.08); --stroke:rgba(255,255,255,.15) }
+    .dark :root{ --glass:rgba(255,255,255,.06); --stroke:rgba(255,255,255,.12) }
+    html{ scroll-behavior:smooth }
+    body{ background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3)); }
+    /* Glass card */
+    .glass{ background: var(--glass); backdrop-filter: blur(12px); border: 1px solid var(--stroke) }
+    /* Particles canvas takes clicks pass-through */
+    #particles{ position:fixed; inset:0; z-index:-1; pointer-events:none }
+    /* Command palette */
+    .cmd-enter{ display:none }
+    .cmd-open .cmd-enter{ display:flex }
+    /* Tooltip */
+    .tooltip{ position:relative }
+    .tooltip:hover .tip{ opacity:1; transform: translate(-50%, -6px) scale(1); }
+    .tip{ transition:.15s; transform-origin:bottom center; opacity:0; transform: translate(-50%, 0) scale(.96) }
+    /* Gradient text */
+    .gtext{ background: linear-gradient(45deg, #00eaff, #ff4ecd); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent }
+  </style>
+</head>
+<body class="font-body text-white min-h-screen">
+  <!-- Particles Background -->
+  <canvas id="particles"></canvas>
+
+  <!-- Navbar -->
+  <header id="top" class="sticky top-0 z-40">
+    <nav id="navbar" class="glass">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between py-3">
+          <a href="#top" class="flex items-center gap-2 font-heading text-xl sm:text-2xl gtext"><span>⚡</span><span>CodeClash</span></a>
+          <div class="hidden md:flex items-center gap-8 text-sm">
+            <a class="hover:text-neon-primary" href="#home">Home</a>
+            <a class="hover:text-neon-primary" href="#about">About</a>
+            <a class="hover:text-neon-primary" href="#tracks">Tracks</a>
+            <a class="hover:text-neon-primary" href="#timeline">Timeline</a>
+            <a class="hover:text-neon-primary" href="#prizes">Prizes</a>
+            <a class="hover:text-neon-primary" href="#leaderboard">Leaderboard</a>
+            <a class="hover:text-neon-primary" href="#faq">FAQ</a>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="themeToggle" class="tooltip glass rounded-full p-2 hover:shadow-glow transition"><span class="tip absolute left-1/2 -top-2 translate-x-[-50%] text-xs px-2 py-1 rounded bg-black/70">Theme</span>🌙</button>
+            <a href="#register" class="hidden sm:inline-flex px-4 py-2 rounded-full bg-neon-primary text-black font-semibold hover:shadow-glow">Register</a>
+            <button id="menuBtn" class="md:hidden glass rounded-full p-2">☰</button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="hidden md:hidden border-t border-white/10">
+        <div class="px-6 py-4 flex flex-col gap-3">
+          <a onclick="closeMenu()" href="#home">Home</a>
+          <a onclick="closeMenu()" href="#about">About</a>
+          <a onclick="closeMenu()" href="#tracks">Tracks</a>
+          <a onclick="closeMenu()" href="#timeline">Timeline</a>
+          <a onclick="closeMenu()" href="#prizes">Prizes</a>
+          <a onclick="closeMenu()" href="#leaderboard">Leaderboard</a>
+          <a onclick="closeMenu()" href="#faq">FAQ</a>
+          <a onclick="closeMenu()" class="px-4 py-2 rounded-full bg-neon-primary text-black font-semibold text-center" href="#register">Register</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 py-24 sm:py-28 lg:py-32">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="uppercase tracking-widest text-sm text-white/70">Oct 5, 2025 • Global Online</p>
+          <h1 class="mt-3 text-4xl sm:text-5xl lg:text-6xl font-heading font-extrabold leading-tight"><span class="gtext">Code. Compete. Conquer.</span></h1>
+          <p class="mt-4 text-white/80 sm:text-lg">Welcome to the ultimate coding battle of 2025. Show your skills. Claim your victory. Join thousands of devs in algorithmic duels, AI sprints, and hack tracks.</p>
+          <div id="countdown" class="mt-6 flex gap-3 text-center"></div>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#register" class="px-5 py-3 rounded-xl bg-neon-primary text-black font-bold hover:shadow-glow">🚀 Register Now</a>
+            <a href="#about" class="px-5 py-3 rounded-xl glass">Learn More</a>
+          </div>
+          <div class="mt-6 flex items-center gap-4 text-white/80 text-sm">
+            <div class="flex -space-x-2">
+              <img class="w-8 h-8 rounded-full border border-white/20" src="https://i.pravatar.cc/32?img=5" alt=""/>
+              <img class="w-8 h-8 rounded-full border border-white/20" src="https://i.pravatar.cc/32?img=12" alt=""/>
+              <img class="w-8 h-8 rounded-full border border-white/20" src="https://i.pravatar.cc/32?img=30" alt=""/>
+            </div>
+            <span>10k+ participants expected</span>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="glass rounded-3xl p-4 shadow-xl">
+            <img class="rounded-2xl" src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1400&auto=format&fit=crop" alt="hero" />
+          </div>
+          <div class="absolute -bottom-6 -left-6 glass rounded-2xl px-4 py-3 shadow animate-float">
+            <p class="text-xs uppercase tracking-widest text-white/70">Next up</p>
+            <p class="font-semibold">AI Sprint • 48 hrs</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee Sponsors -->
+  <section class="py-10 border-y border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-center gap-6 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <img class="h-10 opacity-80" src="https://dummyimage.com/140x40/ffffff/000.png&text=JetBrains" alt=""/>
+        <img class="h-10 opacity-80" src="https://dummyimage.com/120x40/ffffff/000.png&text=Vercel" alt=""/>
+        <img class="h-10 opacity-80" src="https://dummyimage.com/120x40/ffffff/000.png&text=GitHub" alt=""/>
+        <img class="h-10 opacity-80" src="https://dummyimage.com/120x40/ffffff/000.png&text=Figma" alt=""/>
+        <img class="h-10 opacity-80" src="https://dummyimage.com/120x40/ffffff/000.png&text=Notion" alt=""/>
+        <img class="h-10 opacity-80" src="https://dummyimage.com/140x40/ffffff/000.png&text=DigitalOcean" alt=""/>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Cards -->
+  <section id="about" class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-center">About the Competition</h2>
+      <p class="text-center text-white/80 mt-3 max-w-2xl mx-auto">Open for all students passionate about coding. Individual participation. No plagiarism. Original solutions only.</p>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-6 hover:shadow-glow transition">
+          <h3 class="text-xl font-semibold text-neon-primary">Eligibility</h3>
+          <p class="mt-2 text-white/80">Anyone who loves to code can join — beginners to pros.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 hover:shadow-glow transition">
+          <h3 class="text-xl font-semibold text-neon-primary">Timeline</h3>
+          <p class="mt-2 text-white/80">Registration closes on <b>Sept 30</b>. Competition starts <b>Oct 5</b>.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 hover:shadow-glow transition">
+          <h3 class="text-xl font-semibold text-neon-primary">Rules</h3>
+          <p class="mt-2 text-white/80">Individual participation, original work, fair play enforced.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tracks (Tabs) -->
+  <section id="tracks" class="py-20 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col lg:flex-row items-start gap-8">
+        <div class="lg:w-1/3">
+          <h2 class="text-3xl font-heading font-extrabold">Tracks</h2>
+          <p class="text-white/80 mt-2">Choose your arena — algorithms, AI/ML, web, and cybersecurity.</p>
+          <div class="mt-6 flex gap-2 flex-wrap">
+            <button data-tab="algo" class="tab-btn px-4 py-2 rounded-full glass aria-selected:bg-neon-primary aria-selected:text-black" aria-selected="true">Algorithms</button>
+            <button data-tab="ai" class="tab-btn px-4 py-2 rounded-full glass">AI/ML</button>
+            <button data-tab="web" class="tab-btn px-4 py-2 rounded-full glass">Web</button>
+            <button data-tab="sec" class="tab-btn px-4 py-2 rounded-full glass">Security</button>
+          </div>
+        </div>
+        <div class="lg:w-2/3">
+          <div id="tab-panels" class="grid sm:grid-cols-2 gap-6">
+            <!-- Panels injected via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section id="timeline" class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl font-heading font-extrabold text-center">Event Timeline</h2>
+      <div class="mt-10 relative">
+        <div class="absolute left-4 top-0 bottom-0 w-1 bg-white/20 rounded"></div>
+        <ul class="space-y-8">
+          <li class="pl-12">
+            <div class="glass rounded-xl p-4">
+              <p class="text-sm text-white/70">Sept 1 — Sept 30</p>
+              <h3 class="font-semibold">Registrations Open</h3>
+              <p class="text-white/80">Sign up and pick your track.</p>
+            </div>
+          </li>
+          <li class="pl-12">
+            <div class="glass rounded-xl p-4">
+              <p class="text-sm text-white/70">Oct 5</p>
+              <h3 class="font-semibold">Qualifiers Begin</h3>
+              <p class="text-white/80">24-hour coding marathon with live scoreboard.</p>
+            </div>
+          </li>
+          <li class="pl-12">
+            <div class="glass rounded-xl p-4">
+              <p class="text-sm text-white/70">Oct 12</p>
+              <h3 class="font-semibold">Finals & Showdown</h3>
+              <p class="text-white/80">Top 20 battle head-to-head on stream.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prizes -->
+  <section id="prizes" class="py-20 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl font-heading font-extrabold text-center">Prizes & Perks</h2>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass rounded-2xl p-6 text-center"><p class="text-4xl">🏆</p><h3 class="mt-2 font-semibold">Champion</h3><p class="text-white/80">Trophy + Swag + Cash</p></div>
+        <div class="glass rounded-2xl p-6 text-center"><p class="text-4xl">💰</p><h3 class="mt-2 font-semibold">Runner Up</h3><p class="text-white/80">Cash + Goodies</p></div>
+        <div class="glass rounded-2xl p-6 text-center"><p class="text-4xl">🎁</p><h3 class="mt-2 font-semibold">Track Winners</h3><p class="text-white/80">Category prizes</p></div>
+        <div class="glass rounded-2xl p-6 text-center"><p class="text-4xl">📜</p><h3 class="mt-2 font-semibold">Certificates</h3><p class="text-white/80">To all finalists</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration -->
+  <section id="register" class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-10">
+        <div>
+          <h2 class="text-3xl font-heading font-extrabold">Register Now</h2>
+          <p class="text-white/80 mt-2">Fill in your details to secure a slot. We’ll email the confirmation.</p>
+          <form id="regForm" class="mt-6 grid sm:grid-cols-2 gap-4">
+            <input class="glass rounded-xl px-4 py-3" name="name" placeholder="Full Name" required />
+            <input class="glass rounded-xl px-4 py-3" name="email" type="email" placeholder="Email" required />
+            <input class="glass rounded-xl px-4 py-3 sm:col-span-2" name="org" placeholder="College / Organization" required />
+            <button class="sm:col-span-2 px-5 py-3 rounded-xl bg-neon-primary text-black font-bold hover:shadow-glow" type="submit">Submit</button>
+          </form>
+          <p id="successMsg" class="mt-4 text-neon-lime font-semibold hidden">✅ Registered! Check your inbox.</p>
+          <div id="toasts" class="mt-4 space-y-2"></div>
+        </div>
+        <div>
+          <div class="glass rounded-3xl p-6">
+            <h3 class="font-semibold">Why join?</h3>
+            <ul class="list-disc list-inside text-white/80 mt-2 space-y-1">
+              <li>Live scoreboard & commentary</li>
+              <li>Mentor sessions with industry experts</li>
+              <li>Exclusive swag for finalists</li>
+            </ul>
+            <div class="mt-6 rounded-2xl overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72?q=80&w=1400&auto=format&fit=crop" alt="stage" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaderboard -->
+  <section id="leaderboard" class="py-20 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-3xl font-heading font-extrabold">Live Top 10 Leaderboard 👑</h2>
+        <div class="flex items-center gap-2 text-sm">
+          <span>Sort:</span>
+          <button data-sort="rank" class="glass px-3 py-1 rounded">Rank</button>
+          <button data-sort="name" class="glass px-3 py-1 rounded">Name</button>
+          <button data-sort="score" class="glass px-3 py-1 rounded">Score</button>
+        </div>
+      </div>
+      <div class="mt-6 overflow-x-auto">
+        <table class="min-w-[700px] w-full glass rounded-2xl overflow-hidden">
+          <thead class="bg-neon-primary text-black">
+            <tr><th class="text-left p-3">Rank</th><th class="text-left p-3">Name</th><th class="text-left p-3">Score</th></tr>
+          </thead>
+          <tbody id="leaderboardData"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (Accordion) -->
+  <section id="faq" class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl font-heading font-extrabold text-center">FAQ</h2>
+      <div class="mt-8 space-y-3" id="faqWrap">
+        <!-- Items injected -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="glass rounded-3xl p-8 text-center">
+        <h3 class="text-2xl font-heading font-bold">Ready to enter the arena?</h3>
+        <p class="text-white/80 mt-2">Join the ultimate coding battle and make your mark.</p>
+        <a href="#register" class="inline-block mt-4 px-5 py-3 rounded-xl bg-neon-primary text-black font-bold hover:shadow-glow">Register Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <p class="font-heading text-xl gtext">⚡ CodeClash</p>
+        <p class="text-white/80 mt-2">Built with ❤ for coders. © 2025 CodeClash.</p>
+      </div>
+      <div>
+        <p class="font-semibold">Links</p>
+        <ul class="mt-2 space-y-1 text-white/80">
+          <li><a href="#about">About</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#prizes">Prizes</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold">Community</p>
+        <ul class="mt-2 space-y-1 text-white/80">
+          <li><a href="#leaderboard">Leaderboard</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold">Subscribe</p>
+        <form id="subForm" class="mt-2 flex gap-2">
+          <input class="glass px-3 py-2 rounded-xl flex-1" type="email" placeholder="Email" required />
+          <button class="px-4 py-2 rounded-xl bg-neon-primary text-black font-bold">Go</button>
+        </form>
+        <p id="subMsg" class="text-neon-lime text-sm mt-2 hidden">Thanks for subscribing!</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command palette -->
+  <div id="cmd" class="cmd-enter fixed inset-0 bg-black/50 items-start justify-center pt-24 px-6">
+    <div class="glass max-w-xl w-full rounded-2xl overflow-hidden">
+      <div class="p-3 border-b border-white/10 flex items-center gap-2">
+        <span>⌘K</span>
+        <input id="cmdInput" placeholder="Type a command… (e.g., 'register', 'faq', 'top')" class="bg-transparent outline-none flex-1" />
+        <button id="cmdClose" class="px-2">✖</button>
+      </div>
+      <ul id="cmdList" class="p-3 text-white/80 space-y-1"></ul>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // ===== Utils =====
+    const $ = (q, el=document) => el.querySelector(q);
+    const $$ = (q, el=document) => [...el.querySelectorAll(q)];
+
+    // ===== Theme Toggle (persist) =====
+    const themeToggle = $('#themeToggle');
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.classList.toggle('dark', savedTheme==='dark');
+    themeToggle.textContent = savedTheme==='dark' ? '🌙' : '☀️';
+    themeToggle.addEventListener('click', ()=>{
+      const dark = !document.documentElement.classList.contains('dark') ? true : false;
+      document.documentElement.classList.toggle('dark', dark);
+      localStorage.setItem('theme', dark? 'dark':'light');
+      themeToggle.textContent = dark ? '🌙' : '☀️';
+    });
+
+    // ===== Mobile menu =====
+    const menuBtn = $('#menuBtn');
+    const mobileMenu = $('#mobileMenu');
+    window.closeMenu = ()=> mobileMenu.classList.add('hidden');
+    menuBtn?.addEventListener('click', ()=> mobileMenu.classList.toggle('hidden'));
+
+    // ===== Countdown to Oct 5, 2025 (Asia/Kolkata) =====
+    function updateCountdown(){
+      const target = new Date('2025-10-05T00:00:00+05:30').getTime();
+      const now = Date.now();
+      let diff = Math.max(0, target - now);
+      const days = Math.floor(diff / (1000*60*60*24)); diff -= days*86400000;
+      const hrs = Math.floor(diff / (1000*60*60)); diff -= hrs*3600000;
+      const mins = Math.floor(diff / (1000*60)); diff -= mins*60000;
+      const secs = Math.floor(diff / 1000);
+      $('#countdown').innerHTML = `
+        <div class='glass rounded-xl px-3 py-2'><div class='text-2xl font-bold'>${days}</div><div class='text-xs'>Days</div></div>
+        <div class='glass rounded-xl px-3 py-2'><div class='text-2xl font-bold'>${hrs}</div><div class='text-xs'>Hours</div></div>
+        <div class='glass rounded-xl px-3 py-2'><div class='text-2xl font-bold'>${mins}</div><div class='text-xs'>Mins</div></div>
+        <div class='glass rounded-xl px-3 py-2'><div class='text-2xl font-bold'>${secs}</div><div class='text-xs'>Secs</div></div>`;
+    }
+    setInterval(updateCountdown, 1000); updateCountdown();
+
+    // ===== Tracks Tabs =====
+    const PANELS = {
+      algo: [
+        { title: 'Data Structures Showdown', text: 'Master arrays, trees, graphs, DP.'},
+        { title: 'Competitive Sprint', text: 'Timed problems with partial scoring.'}
+      ],
+      ai: [
+        { title: 'ML Modeling', text: 'Build & tune models on a fresh dataset.'},
+        { title: 'LLM Promptcraft', text: 'Align prompts, eval responses, metrics.'}
+      ],
+      web: [
+        { title: 'Full‑stack Blitz', text: 'Ship a CRUD app with auth in hours.'},
+        { title: 'Frontend FX', text: 'Pixel‑perfect UI under pressure.'}
+      ],
+      sec: [
+        { title: 'CTF Minis', text: 'Crypto, pwn, web vulns — speed run.'},
+        { title: 'Blue Team Ops', text: 'Detect & patch live attacks.'}
+      ]
+    };
+    const panelsWrap = $('#tab-panels');
+    function renderPanels(key){
+      panelsWrap.innerHTML = PANELS[key].map(x=>`
+        <div class='glass rounded-2xl p-5'>
+          <h4 class='font-semibold text-neon-primary'>${x.title}</h4>
+          <p class='text-white/80 mt-1'>${x.text}</p>
+        </div>`).join('');
+    }
+    renderPanels('algo');
+    $$('.tab-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        $$('.tab-btn').forEach(b=>b.removeAttribute('aria-selected'));
+        btn.setAttribute('aria-selected','true');
+        renderPanels(btn.dataset.tab);
+      })
+    })
+
+    // ===== Registration form with toast + confetti =====
+    const regForm = $('#regForm');
+    const successMsg = $('#successMsg');
+    const toasts = $('#toasts');
+    function toast(msg){
+      const el = document.createElement('div');
+      el.className = 'glass rounded-xl px-4 py-2';
+      el.textContent = msg; toasts.appendChild(el);
+      setTimeout(()=> el.remove(), 3000);
+    }
+    function confetti(){
+      const c = document.createElement('canvas'); c.width=innerWidth; c.height=innerHeight; c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:50'; document.body.appendChild(c);
+      const ctx=c.getContext('2d'); const parts=Array.from({length:150},()=>({x:Math.random()*c.width,y:-20*Math.random(),r:2+Math.random()*3,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,color:`hsl(${360*Math.random()},100%,60%)`}));
+      let t=0; (function tick(){ ctx.clearRect(0,0,c.width,c.height); parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=p.color; ctx.fill()}); t++; if(t<120) requestAnimationFrame(tick); else c.remove(); })();
+    }
+    regForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(regForm));
+      if(!data.name || !data.email || !data.org){ toast('Please fill all fields'); return; }
+      successMsg.classList.remove('hidden');
+      toast('Registration submitted');
+      confetti();
+      regForm.reset();
+    });
+
+    // ===== Leaderboard (with sorting + mock live update) =====
+    const LB = [
+      { rank:1, name:'Aryan', score:98 },
+      { rank:2, name:'Meera', score:97 },
+      { rank:3, name:'Rahul', score:96 },
+      { rank:4, name:'Abhi', score:94 },
+      { rank:5, name:'Manash', score:93 },
+      { rank:6, name:'Raj', score:93 },
+      { rank:7, name:'Akash', score:92 },
+      { rank:8, name:'Cintu', score:91 },
+      { rank:9, name:'Utpal', score:90 },
+      { rank:10, name:'Pol', score:87 },
+    ];
+    const lbBody = $('#leaderboardData');
+    function renderLB(rows){
+      lbBody.innerHTML = rows.map(r=>`
+        <tr class='border-b border-white/10'>
+          <td class='p-3'>${r.rank}</td>
+          <td class='p-3'>${r.name}</td>
+          <td class='p-3'>${r.score}</td>
+        </tr>`).join('');
+    }
+    renderLB(LB);
+    $$('[data-sort]').forEach(b=> b.addEventListener('click', ()=>{
+      const key = b.dataset.sort; const rows = [...LB];
+      rows.sort((a,b)=> key==='name' ? a.name.localeCompare(b.name) : a[key]-b[key]);
+      if(key!=='rank') rows.reverse();
+      rows.forEach((r,i)=> r.rank = i+1);
+      renderLB(rows);
+    }));
+    // mock updates
+    setInterval(()=>{
+      const r = LB[Math.floor(Math.random()*LB.length)];
+      r.score = Math.min(100, r.score + Math.floor(Math.random()*3));
+      const sorted = [...LB].sort((a,b)=> b.score - a.score).map((r,i)=> ({...r, rank:i+1}));
+      renderLB(sorted);
+    }, 5000);
+
+    // ===== FAQ Accordion =====
+    const FAQS = [
+      ['Who can participate?', 'Anyone with a passion for coding — students, freshers, pros.'],
+      ['What is the fee?', 'It\'s free for students. Professionals may have a small fee.'],
+      ['Do I need a team?', 'No, this is an individual competition.'],
+      ['What languages are allowed?', 'Any mainstream language — C/C++, Java, Python, JS, Go, etc.']
+    ];
+    const faqWrap = $('#faqWrap');
+    FAQS.forEach(([q,a],i)=>{
+      const id = 'faq'+i;
+      const item = document.createElement('div');
+      item.className = 'glass rounded-xl';
+      item.innerHTML = `<button class='w-full flex items-center justify-between px-4 py-3' aria-controls='${id}'>
+        <span class='font-medium text-left'>${q}</span><span>▾</span></button>
+        <div id='${id}' class='px-4 pb-4 text-white/80 hidden'>${a}</div>`;
+      item.querySelector('button').addEventListener('click', ()=> item.querySelector('#'+id).classList.toggle('hidden'));
+      faqWrap.appendChild(item);
+    });
+
+    // ===== Newsletter =====
+    $('#subForm').addEventListener('submit', (e)=>{
+      e.preventDefault(); $('#subMsg').classList.remove('hidden'); e.target.reset();
+    });
+
+    // ===== Command palette (Ctrl/Cmd+K) =====
+    const cmd = $('#cmd'); const cmdInput = $('#cmdInput'); const cmdList = $('#cmdList'); const commands = [
+      { k:'register', a:()=> location.hash = '#register' },
+      { k:'leaderboard', a:()=> location.hash = '#leaderboard' },
+      { k:'faq', a:()=> location.hash = '#faq' },
+      { k:'top', a:()=> window.scrollTo({top:0, behavior:'smooth'}) },
+    ];
+    function openCmd(){ document.body.classList.add('cmd-open'); cmd.classList.add('flex'); cmdInput.focus(); renderCmd(''); }
+    function closeCmd(){ document.body.classList.remove('cmd-open'); cmd.classList.remove('flex'); }
+    function renderCmd(q){
+      cmdList.innerHTML = commands.filter(c=> c.k.includes(q.toLowerCase())).map(c=> `<li class='glass rounded px-3 py-2 cursor-pointer'>${c.k}</li>`).join('');
+      $$('#cmdList li').forEach((li,i)=> li.addEventListener('click', ()=>{ commands.find(c=>c.k===li.textContent).a(); closeCmd(); }));
+    }
+    document.addEventListener('keydown', (e)=>{
+      if((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); openCmd(); }
+      if(e.key==='Escape') closeCmd();
+    });
+    $('#cmdClose').addEventListener('click', closeCmd);
+    cmdInput.addEventListener('input', (e)=> renderCmd(e.target.value));
+
+    // ===== Particles background =====
+    const pc = document.getElementById('particles');
+    const ctx = pc.getContext('2d');
+    function resize(){ pc.width = innerWidth; pc.height = innerHeight }
+    resize(); addEventListener('resize', resize);
+    const dots = Array.from({length:80}, ()=>({ x:Math.random()*pc.width, y:Math.random()*pc.height, vx:(Math.random()-.5), vy:(Math.random()-.5) }));
+    function loop(){
+      ctx.clearRect(0,0,pc.width,pc.height);
+      ctx.fillStyle = 'rgba(255,255,255,.6)';
+      dots.forEach(d=>{ d.x+=d.vx; d.y+=d.vy; if(d.x<0||d.x>pc.width) d.vx*=-1; if(d.y<0||d.y>pc.height) d.vy*=-1; ctx.fillRect(d.x,d.y,1.5,1.5)});
+      // connect near points
+      for(let i=0;i<dots.length;i++) for(let j=i+1;j<dots.length;j++){
+        const dx=dots[i].x-dots[j].x, dy=dots[i].y-dots[j].y, dist=Math.hypot(dx,dy);
+        if(dist<120){ ctx.strokeStyle = 'rgba(0,234,255,'+(1-dist/120)+')'; ctx.beginPath(); ctx.moveTo(dots[i].x,dots[i].y); ctx.lineTo(dots[j].x,dots[j].y); ctx.stroke(); }
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
+
